@@ -31,3 +31,6 @@ Thumbs.db
 
 # Apple Music 개인 키 (절대 커밋 금지)
 *.p8
+
+# personal options
+.claude/
