@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx prisma:*)",
+      "Bash(npx tsc:*)",
+      "Bash(ls /Users/kihokim/Documents/SurfSongs/.env*)",
+      "Bash(DATABASE_URL=postgresql://surfsongs:surfsongs@localhost:5432/surfsongs npx prisma migrate status --schema=backend/prisma/schema.prisma 2>&1)",
+      "Bash(npm --version)",
+      "Bash(npm run:*)",
+      "Bash(export PATH=\"/usr/local/bin:/usr/bin:/bin:/opt/homebrew/bin:$PATH\")",
+      "Read(//usr/local/bin/**)",
+      "Read(//Users/kihokim/.nvm/versions/node/**)",
+      "Read(//opt/homebrew/opt/**)",
+      "Bash(export PATH=\"$HOME/.nvm/versions/node/v24.14.1/bin:$PATH\")",
+      "Bash(node --loader ts-node/esm --no-warnings src/pipeline.ts)",
+      "Bash(node --loader ts-node/esm src/pipeline.ts)",
+      "Bash(npx --yes tsx /Users/kihokim/Documents/SurfSongs/worker/src/pipeline.ts)",
+      "Bash(npx ts-node:*)",
+      "Bash(TS_NODE_ESM=1 npx ts-node src/pipeline.ts)",
+      "Bash(npm install:*)",
+      "Bash(node -e \":*)",
+      "Bash(node --env-file=.env -e \"console.log\\(''SPOTIFY_CLIENT_ID:'', process.env.SPOTIFY_CLIENT_ID ? ''SET \\(''+process.env.SPOTIFY_CLIENT_ID.substring\\(0,6\\)+''...\\)'' : ''NOT SET''\\)\")",
+      "Bash(node --env-file=.env -e \":*)",
+      "Bash(node --env-file=/Users/kihokim/Documents/SurfSongs/.env -e \":*)",
+      "Bash(curl:*)",
+      "Bash(ls /Users/kihokim/Documents/SurfSongs/frontend/.env*)",
+      "Bash(pkill -f \"next dev\")"
+    ]
+  }
+}

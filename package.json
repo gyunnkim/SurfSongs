@@ -1,0 +1,24 @@
+{
+  "name": "surfsongs",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "worker",
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "docker-compose up",
+    "typecheck": "tsc -b worker backend",
+    "lint": "eslint '{worker,backend,frontend}/src/**/*.ts' '{worker,backend,frontend}/src/**/*.tsx'",
+    "test": "jest --projects worker backend"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^8.0.0",
+    "@typescript-eslint/parser": "^8.0.0",
+    "eslint": "^9.0.0",
+    "prettier": "^3.0.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.5.0"
+  }
+}

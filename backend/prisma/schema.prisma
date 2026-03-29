@@ -1,0 +1,39 @@
+// backend/prisma/schema.prisma
+// worker도 이 스키마의 PrismaClient를 사용하여 데이터를 씀
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Track {
+  id           String       @id @default(cuid())
+  title        String
+  artist       String
+  albumArt     String?
+  spotifyId    String?      @unique
+  appleMusicId String?      @unique
+  chartEntries ChartEntry[]
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+}
+
+model ChartEntry {
+  id           String   @id @default(cuid())
+  track        Track    @relation(fields: [trackId], references: [id])
+  trackId      String
+  country      String   // ISO 3166-1 alpha-2 또는 "GLOBAL"
+  unifiedRank  Int
+  unifiedScore Float
+  spotifyRank  Int?
+  appleRank    Int?
+  snapshotDate DateTime @default(now())
+
+  // 핵심 쿼리: WHERE country = 'KR' ORDER BY snapshotDate DESC, unifiedRank ASC
+  @@index([country, snapshotDate])
+  @@index([trackId])
+}

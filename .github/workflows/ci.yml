@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  typecheck-and-lint:
+    name: Typecheck & Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: TypeScript 타입 검사 (worker)
+        run: cd worker && npx tsc --noEmit
+
+      - name: TypeScript 타입 검사 (backend)
+        run: cd backend && npx tsc --noEmit
+
+      - name: TypeScript 타입 검사 (frontend)
+        run: cd frontend && npx tsc --noEmit
+
+  test:
+    name: Tests
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: surfsongs
+          POSTGRES_PASSWORD: surfsongs
+          POSTGRES_DB: surfsongs_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgresql://surfsongs:surfsongs@localhost:5432/surfsongs_test
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Prisma 마이그레이션
+        run: cd backend && npx prisma migrate deploy
+
+      - name: 테스트 실행
+        run: npm test
